@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لعبة الأمان الرقمي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Cairo','Tahoma',sans-serif;color:#23408f;background:radial-gradient(circle at 10% 10%,rgba(15,181,166,.18),transparent 30%),radial-gradient(circle at 92% 90%,rgba(139,92,246,.18),transparent 32%),linear-gradient(135deg,#f7fbff,#eef4ff 55%,#f6f1ff)}
+#g{max-width:760px;margin:0 auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(100deg,#2f9bf0,#2f6fe4,#8b5cf6);color:#fff;border-radius:26px;padding:10px 20px;font-weight:900;font-size:22px;box-shadow:0 6px 16px rgba(47,111,228,.3)}
+.st{color:#ff9fc7}
+.box{background:#fff;border:4px solid var(--c,#2f6fe4);border-radius:30px;padding:18px;margin-top:14px;text-align:center;box-shadow:0 8px 22px rgba(70,100,200,.15)}
+h2{font-size:28px;margin-bottom:6px}p{font-size:20px;line-height:1.6;font-weight:700}
+.b{border:0;border-radius:22px;padding:12px 28px;font:900 22px 'Cairo','Tahoma',sans-serif;color:#fff;background:var(--c,#2f6fe4);cursor:pointer;margin:10px 6px 0;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.b:active{transform:translateY(3px)}.b:disabled{opacity:.45}
+.hd{display:flex;justify-content:space-around;font-size:21px;font-weight:900;margin:8px 0}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:520px;margin:10px auto}
+.h{aspect-ratio:1;border-radius:50%;background:#dfeaff;border:5px solid #9cc4f5;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,12vw,70px);cursor:pointer;user-select:none}
+.h.on{background:#e2f8f5;border-color:#0fb5a6;animation:pop .2s}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+#ar{position:relative;height:420px;border-radius:24px;background:linear-gradient(#e6f3ff,#f0eaff);overflow:hidden;touch-action:none;border:3px solid #c7dcf7}
+.w{position:absolute;top:-50px;padding:6px 14px;border-radius:18px;background:#fff;border:3px solid #2f6fe4;font:700 20px Consolas,monospace;direction:ltr;white-space:nowrap}
+#bk{position:absolute;bottom:6px;width:120px;height:56px;border-radius:10px 10px 34px 34px;background:#0fb5a6;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center}
+#pw{width:100%;font:700 28px Consolas,monospace;direction:ltr;text-align:center;padding:12px;border-radius:20px;border:4px solid #8b5cf6;color:#23408f;margin:10px 0}
+.ck{display:flex;gap:10px;align-items:center;background:#f0eaff;border-radius:18px;padding:8px 14px;margin:6px 0;font-size:20px;font-weight:700}
+.ck.ok{background:#e2f8f5}.mt{height:16px;border-radius:9px;background:#e3e9f7;overflow:hidden}.mt i{display:block;height:100%;width:0;background:#ef5a8a;transition:.3s}
+.q{font-size:26px;font-weight:900;min-height:100px;display:flex;align-items:center;justify-content:center;background:#eaf1ff;border-radius:22px;padding:14px;margin:10px 0}
+.fb{min-height:34px;font-size:21px;font-weight:900}
+.hide{display:none}.big{font-size:80px}
+</style></head><body><div id="g">
+<div class="top"><span>🛡️ لعبة الأمان الرقمي</span><span><button id="mu" onclick="tg()" style="border:0;background:none;font-size:26px;cursor:pointer" aria-label="الصوت">🔊</button> <span id="sc" class="st">★ 0</span></span></div>
+<div class="box" id="s0"><div class="big">🔐</div><h2>الدرس الخامس: الأمان الرقمي</h2><p>٤ مراحل ممتعة لتصبح بطل الأمان الرقمي!</p><button class="b" onclick="go(1)">ابدأ اللعب</button></div>
+
+<div class="box hide" id="s1" style="--c:#0fb5a6"><h2>المرحلة ١: اضرب الفيروس 🦠</h2><p>اضغط على الفيروس فقط، ولا تضغط على الدرع!</p>
+<div class="hd"><span>⏱️ <b id="t1">30</b></span><span>الفيروسات: <b id="p1">0</b> / ١٠</span></div><div class="gr" id="gr"></div><div class="fb" id="f1"></div></div>
+
+<div class="box hide" id="s2" style="--c:#2f6fe4"><h2>المرحلة ٢: سلة الكلمات القوية 🧺</h2><p>حرّك السلة والتقط كلمات المرور القوية فقط!</p>
+<div class="hd"><span id="l2">♥ ♥ ♥</span><span>القوية: <b id="p2">0</b> / ٦</span></div><div id="ar"><div id="bk">🧺</div></div><div class="fb" id="f2"></div></div>
+
+<div class="box hide" id="s3" style="--c:#8b5cf6"><h2>المرحلة ٣: ابنِ كلمة مرور قوية 🔑</h2><p>اكتب كلمة مرور تحقق كل الشروط:</p>
+<input id="pw" type="text" maxlength="20" autocomplete="off" placeholder="Mo5&re2i" oninput="chk()"><div class="mt"><i id="mi"></i></div><div id="ckl"></div>
+<p style="font-size:17px;margin-top:6px">تجنب المعلومات الشخصية مثل الاسم وتاريخ الميلاد والعنوان.</p><button class="b" id="nb" disabled onclick="done(3)">قوية! التالي</button></div>
+
+<div class="box hide" id="s4" style="--c:#ec6fa5"><h2>المرحلة ٤: صح أم خطأ؟ ✔✖</h2><div class="hd"><span id="n4"></span><span>الصحيحة: <b id="p4">0</b></span></div>
+<div class="q" id="q"></div><button class="b" style="--c:#0fb5a6" onclick="ans(1)">صح ✔</button><button class="b" style="--c:#ef5a8a" onclick="ans(0)">خطأ ✖</button><div class="fb" id="f4"></div></div>
+
+<div class="box hide" id="se"><div class="big">🏆</div><h2 id="et">أحسنت يا بطل الأمان الرقمي!</h2><p id="ed"></p><button class="b" onclick="go(1)">العب من جديد</button></div>
+<div class="box hide" id="sf" style="--c:#ef5a8a"><div class="big">💪</div><h2>حاول مرة أخرى!</h2><p id="fd"></p><button class="b" onclick="go(cur)">إعادة المرحلة</button></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);let cur=0,pts=0,T=[];
+let AC,mute=0;
+function tn(f,d,t,v,s){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+(s||0);o.type=t||'sine';o.frequency.setValueAtTime(f,a);g.gain.setValueAtTime(v||.15,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+d)}catch(e){}}
+const SN={ok:()=>{tn(660,.12);tn(880,.18,'sine',.15,.1)},bad:()=>{tn(220,.25,'sawtooth',.1);tn(160,.3,'sawtooth',.1,.15)},hit:()=>{tn(520,.1,'square',.1);tn(780,.12,'square',.08,.06)},pop:()=>tn(900,.06,'triangle',.06),win:()=>[523,659,784,1047].forEach((f,i)=>tn(f,.25,'sine',.15,i*.15)),lose:()=>[392,330,262].forEach((f,i)=>tn(f,.3,'triangle',.12,i*.2)),lvl:()=>[523,784].forEach((f,i)=>tn(f,.2,'sine',.15,i*.12)),key:()=>tn(700+Math.random()*300,.04,'triangle',.05)};
+function tg(){mute=!mute;$('mu').textContent=mute?'🔇':'🔊';if(!mute)SN.ok()}
+function clr(){T.forEach(clearInterval);T=[];cancelAnimationFrame(raf)}
+function sh(id){['s0','s1','s2','s3','s4','se','sf'].forEach(x=>$(x).classList.toggle('hide',x!=id))}
+function add(n){pts=Math.max(0,pts+n);$('sc').textContent='★ '+pts}
+function go(n){clr();cur=n;if(n>1)SN.lvl();else SN.pop();if(n==1){pts=0;add(0)}sh('s'+n);[0,m1,m2,m3,m4][n]&&[0,m1,m2,m3,m4][n]()}
+function fail(t){clr();SN.lose();$('fd').textContent=t;sh('sf')}
+function done(n){go(n+1)}
+/* 1 */
+function m1(){const gr=$('gr');gr.innerHTML='';let sc=0,tm=30,cell=[];$('p1').textContent=0;$('t1').textContent=30;$('f1').textContent='';
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='h';d.onclick=()=>{if(!d.k)return;if(d.k=='v'){SN.hit();sc++;add(1);$('f1').textContent='أحسنت! 🎉'}else{SN.bad();sc=Math.max(0,sc-1);$('f1').textContent='هذا الدرع! لا تضربه 🛡️'}$('p1').textContent=sc;d.k=0;d.textContent='';d.classList.remove('on');if(sc>=10)win()};gr.appendChild(d);cell.push(d)}
+function win(){clr();done(1)}
+T.push(setInterval(()=>{const e=cell.filter(c=>!c.k);if(!e.length)return;const c=e[Math.random()*e.length|0];c.k=Math.random()<.7?'v':'s';c.textContent=c.k=='v'?'🦠':'🛡️';c.classList.add('on');SN.pop();setTimeout(()=>{c.k=0;c.textContent='';c.classList.remove('on')},1100)},750));
+T.push(setInterval(()=>{tm--;$('t1').textContent=tm;if(tm<=0)fail('اضرب ١٠ فيروسات خلال ٣٠ ثانية، ولا تضرب الدرع.')},1000))}
+/* 2 */
+let raf;
+function m2(){const ar=$('ar'),bk=$('bk');ar.querySelectorAll('.w').forEach(e=>e.remove());let sc=0,lv=3,items=[],x=0,last=0;$('p2').textContent=0;$('l2').textContent='♥ ♥ ♥';$('f2').textContent='';
+const S=['Mo5&re2i','Abg65@iu','9045#@Ta'],W=['1234','ahmed2015','12345678','mama'];
+function mv(e){const r=ar.getBoundingClientRect();x=Math.min(r.width-120,Math.max(0,r.right-e.clientX-60));bk.style.right=x+'px'}
+ar.onpointermove=mv;ar.onpointerdown=mv;bk.style.right=(ar.clientWidth/2-60)+'px';x=ar.clientWidth/2-60;
+function sp(){const g=Math.random()<.55,e=document.createElement('div');e.className='w';e.textContent=g?S[Math.random()*3|0]:W[Math.random()*4|0];e.style.borderColor=g?'#0fb5a6':'#ef5a8a';ar.appendChild(e);const w=e.offsetWidth;items.push({e,g,y:-50,r:Math.random()*(ar.clientWidth-w-10)+5,w})}
+T.push(setInterval(sp,1100));
+function lp(t){const H=ar.clientHeight;items=items.filter(o=>{o.y+=2.6;o.e.style.top=o.y+'px';o.e.style.right=o.r+'px';
+const hit=o.y+36>H-62&&o.y<H-6&&o.r+o.w>x&&o.r<x+120;
+if(hit){o.e.remove();if(o.g){SN.ok();sc++;add(1);$('p2').textContent=sc;$('f2').textContent='كلمة قوية! 👍'}else{SN.bad();lv--;$('l2').textContent='♥ '.repeat(lv).trim();$('f2').textContent='هذه كلمة ضعيفة!'}return false}
+if(o.y>H){o.e.remove();return false}return true});
+if(sc>=6){clr();return done(2)}if(lv<=0){return fail('التقط ٦ كلمات قوية، وتجنب الكلمات الضعيفة.')}raf=requestAnimationFrame(lp)}
+raf=requestAnimationFrame(lp)}
+/* 3 */
+const R=[['٨ أحرف على الأقل',v=>v.length>=8],['حروف (a-z)',v=>/[a-zA-Z]/.test(v)],['أرقام (0-9)',v=>/\d/.test(v)],['رموز خاصة مثل @ # &',v=>/[^a-zA-Z0-9]/.test(v)]];
+function m3(){$('pw').value='';chk()}
+function chk(){const v=$('pw').value;let n=0;$('ckl').innerHTML=R.map(r=>{const o=r[1](v);n+=o;return `<div class="ck ${o?'ok':''}"><span>${o?'✅':'⬜'}</span>${r[0]}</div>`}).join('');$('mi').style.width=n*25+'%';$('mi').style.background=n<2?'#ef5a8a':n<4?'#8b5cf6':'#0fb5a6';$('nb').disabled=n<4;if(v)SN.key();if(n==4&&!chk.d)SN.win();chk.d=n==4}
+/* 4 */
+const Q=[['أستخدم نفس كلمة المرور لكل حساباتي.',0],['كلمة المرور القوية فيها حروف وأرقام ورموز خاصة.',1],['أضع اسمي وتاريخ ميلادي في كلمة المرور.',0],['أثبت برنامجاً لمكافحة الفيروسات على أجهزتي.',1],['برامج مكافحة الفيروسات تكشف الفيروسات والبرامج الضارة.',1],['برنامج إدارة كلمات المرور يحفظ كلماتي بشكل آمن.',1],['كلمة المرور القوية تتكون من ٣ أحرف فقط.',0],['برامج الحماية تساعد في إصلاح الملفات المصابة.',1]];
+let qi=0,ok=0,lock=0;
+function m4(){qi=0;ok=0;lock=0;sq()}
+function sq(){$('q').textContent=Q[qi][0];$('n4').textContent='السؤال '+(qi+1)+' من ٨';$('p4').textContent=ok;$('f4').textContent=''}
+function ans(a){if(lock)return;lock=1;const c=a==Q[qi][1];if(c){ok++;add(1);SN.ok()}else SN.bad();$('f4').textContent=c?'إجابة صحيحة! 🎉':'إجابة خاطئة';$('p4').textContent=ok;
+setTimeout(()=>{lock=0;qi++;if(qi<Q.length)return sq();if(ok>=6)fin();else fail('أجبت '+ok+' من ٨. تحتاج ٦ إجابات صحيحة على الأقل.')},900)}
+function fin(){SN.win();sh('se');$('ed').textContent='أنهيت المراحل الأربع وجمعت '+pts+' نجمة. تذكّر: كلمة مرور قوية، وبرنامج مكافحة فيروسات، وتحديث دائم!'}
+</script></body></html>
